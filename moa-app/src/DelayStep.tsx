@@ -147,8 +147,25 @@ export function DelayStep({
   const afterPurchase = delayed?.daily_cashflow.find((d) => d.date === purchaseDate)
   const safe = !!delayed?.minimum_balance_met && !!delayed.essential_payments_covered
   const difference = delayed && now ? delayed.minimum_balance - now.minimum_balance : 0
-  const nowSafe = !!now?.minimum_balance_met && !!now?.essential_payments_covered
-  const noneSafe = !!none?.minimum_balance_met && !!none?.essential_payments_covered
+  // 90일 전체 최저치에는 구매 전에 발생한 위험도 포함됩니다.
+  // 구매 연기의 판단은 구매일부터 최대 30일을 별도로 보고, 기존 위험과 구분합니다.
+  const postPurchaseDays = Math.min(30, horizon - delayDays + 1)
+  const postPurchaseEnd = iso(addDays(parseISO(purchaseDate), postPurchaseDays - 1))
+  const postPurchaseMin = (path: api.PersonalPath | undefined) => {
+    const daily = path?.daily_cashflow.filter((point) =>
+      point.date >= purchaseDate && point.date <= postPurchaseEnd,
+    ) ?? []
+    return daily.length ? Math.min(...daily.map((point) => point.lowest_balance)) : null
+  }
+  const delayedPostMin = postPurchaseMin(delayed)
+  const nonePostMin = postPurchaseMin(none)
+  const postSafe = delayedPostMin !== null && delayedPostMin >= state.profile.keep
+  const basePostRisk = nonePostMin !== null && nonePostMin < state.profile.keep
+  const shortfallBeforePurchase = state.balance < state.profile.keep
+    ? iso(start)
+    : none?.daily_cashflow.find((point) =>
+        point.date < purchaseDate && point.lowest_balance < state.profile.keep,
+      )?.date
   const prePurchaseDate = iso(addDays(parseISO(purchaseDate), -1))
   const preNowBalance = now?.daily_cashflow.find((p) => p.date === prePurchaseDate)?.closing_balance
   const preDelayBalance = delayed?.daily_cashflow.find((p) => p.date === prePurchaseDate)?.closing_balance
@@ -163,30 +180,20 @@ export function DelayStep({
     }
     return null
   })()
-  const verdict = !noneSafe
+  const verdict = postSafe
     ? {
-        title: '구매하지 않아도 잔액 부족 위험이 있어요',
-        body: '이미 등록된 결제와 생활비 때문에 생기는 위험일 수 있어요. 구매 날짜보다 예정 지출을 먼저 살펴보세요.',
+        title: `구매 후 ${postPurchaseDays}일은 생활비 안전선을 지켜요`,
+        body: '선택한 날에 구매한 이후의 예정 지출을 반영한 결과예요. 90일 전체 위험과는 별도로 확인했어요.',
       }
-    : safe && !nowSafe
+    : basePostRisk
       ? {
-          title: '이 날짜로 미루면 부담을 줄일 수 있어요',
-          body: '지금 사는 경우에는 생활비 안전선이 흔들리지만, 선택한 날짜에 구매하면 등록된 일정에서는 안전선을 지켜요.',
+          title: `구매하지 않아도 이후 ${postPurchaseDays}일에 부족 위험이 있어요`,
+          body: '구매 때문만은 아니에요. 기본 생활비와 예정 결제만으로도 안전선에 못 미치는 날이 있어요.',
         }
-      : safe && nowSafe
-        ? {
-            title: '지금 사도, 미뤄도 등록된 기준에서는 괜찮아요',
-            body: '두 경우 모두 생활비 안전선을 지켜요. 다만 미루는 동안 다른 지출에 쓸 현금 여유가 생겨요.',
-          }
-        : nowSafe
-          ? {
-              title: '오히려 이 날짜에는 부담이 생길 수 있어요',
-              body: '지금 구매하는 경우에는 안전선을 지키지만, 선택한 날짜에는 예정된 수입·지출 시점이 겹칠 수 있어요.',
-            }
-          : {
-              title: '이 날짜까지 미뤄도 부족 위험이 있어요',
-              body: '당장 구매하는 것과 선택한 날짜 모두 안전선을 지키기 어려워요. 다른 날짜를 검토하거나 구매를 보류해 보세요.',
-            }
+      : {
+          title: `이 날짜에 구매하면 이후 ${postPurchaseDays}일에 부족 위험이 있어요`,
+          body: '구매하지 않을 때는 안전선을 지키지만, 이 날짜에 구매하면 예정된 지출과 겹쳐 여유가 부족해져요.',
+        }
   const quickDates = [
     { label: '7일 뒤', date: iso(addDays(start, 7)) },
     { label: '월급 다음날', date: paydayNextDay },
@@ -265,13 +272,13 @@ export function DelayStep({
           </div>
         ) : (
           <>
-            <div className={'mt-4 rounded-[22px] border p-4 ' + (safe && noneSafe ? 'border-[#D6EDE3] bg-[#F0FAF5]' : 'border-[#F6D8DD] bg-[#FFF5F5]')}>
+            <div className={'mt-4 rounded-[22px] border p-4 ' + (postSafe ? 'border-[#D6EDE3] bg-[#F0FAF5]' : 'border-[#F6D8DD] bg-[#FFF5F5]')}>
               <div className="flex items-start gap-2.5">
-                {safe && noneSafe
+                {postSafe
                   ? <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-[#15936B]" />
                   : <ShieldAlert size={20} className="mt-0.5 shrink-0 text-[#D34A5D]" />}
                 <div className="min-w-0 flex-1">
-                  <p className={'text-[15px] font-bold leading-snug ' + (safe && noneSafe ? 'text-[#12694F]' : 'text-[#B83F52]')}>
+                  <p className={'text-[15px] font-bold leading-snug ' + (postSafe ? 'text-[#12694F]' : 'text-[#B83F52]')}>
                     {verdict.title}
                   </p>
                   <p className="mt-1.5 text-[13px] leading-relaxed text-sub">{verdict.body}</p>
@@ -289,9 +296,15 @@ export function DelayStep({
               {breathingRoom === null && (
                 <p className="mt-2 text-[12px] text-sub">구매 전 현금 차이는 서버에서 확인할 수 없었어요.</p>
               )}
+              {shortfallBeforePurchase && (
+                <p className="mt-3 text-[12px] leading-relaxed text-[#9A641F]">
+                  구매 전 {mdDot(parseISO(shortfallBeforePurchase))}에 이미 생활비 안전선 미달이 예상돼요.
+                  이는 구매를 미룬 탓이 아니라 기존 수입·지출 일정에 따른 위험이에요.
+                </p>
+              )}
               {!safe && delayed?.first_shortfall_date && (
-                <p className="mt-3 text-[12px] font-semibold text-[#B83F52]">
-                  부족 위험이 나타나는 첫날: {mdDot(parseISO(delayed.first_shortfall_date))}
+                <p className="mt-2 text-[12px] font-semibold text-[#B83F52]">
+                  90일 전체 기준 첫 안전선 미달: {mdDot(parseISO(delayed.first_shortfall_date))}
                 </p>
               )}
             </div>
@@ -311,8 +324,13 @@ export function DelayStep({
                       <div className="mt-1.5 text-[10.5px] text-sub">최저 잔액</div>
                       <div className="mt-0.5 break-all text-[15px] font-bold tabular-nums tracking-tight">{won(choice.path.minimum_balance)}원</div>
                       <div className={'mt-1.5 text-[10.5px] font-semibold ' + (okay ? 'text-[#16856A]' : 'text-[#D34A5D]')}>
-                        {okay ? '안전선 유지' : '부족 위험'}
+                        {okay ? '90일 안전선 유지' : '90일 전체 부족 위험'}
                       </div>
+                      {choice.active && delayedPostMin !== null && (
+                        <div className={'mt-1 text-[10.5px] font-semibold ' + (postSafe ? 'text-[#16856A]' : 'text-[#D34A5D]')}>
+                          구매 후 {postPurchaseDays}일 · {postSafe ? '안전선 유지' : '안전선 미달'}
+                        </div>
+                      )}
                     </div>
                   )
                 })}
