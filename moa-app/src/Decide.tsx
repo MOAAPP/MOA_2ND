@@ -413,7 +413,7 @@ function CompareStep({ wish, onClose, onSkip, onSpend, onDelay }: { wish: Wish; 
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-[14px] font-bold text-[#403582]">구매 날짜를 미뤄볼까요?</div>
-            <div className="mt-1 text-[12.5px] leading-relaxed text-[#786EAB]">나중에 샀을 때의 잔액을 지금과 비교해 보세요</div>
+            <div className="mt-1 text-[12.5px] leading-relaxed text-[#786EAB]">지금 살 때와 나중에 살 때의 잔액을 비교해 보세요</div>
           </div>
           <ChevronRight size={19} className="shrink-0 text-[#8879C8]" />
         </motion.button>
