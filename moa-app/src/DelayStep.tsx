@@ -337,7 +337,7 @@ export function DelayStep({
               </div>
               {difference !== 0 && (
                 <p className="mt-2 text-[12px] leading-relaxed text-sub">
-                  지금 구매할 때보다 미뤄서 구매하면 90일 최저 잔액이
+                  지금 구매할 때와 비교하면 90일 최저 잔액이
                   <b className="text-ink"> {difference > 0 ? '+' : '-'}{won(Math.abs(difference))}원</b> 달라져요.
                 </p>
               )}
@@ -406,7 +406,7 @@ export function DelayStep({
         }}>
           {mdDot(parseISO(purchaseDate))} 구매 계획 {initialPlanId ? '변경하기' : '저장하기'}
         </Btn>
-        <p className="mt-2 text-center text-[11.5px] text-sub">구매 계획만 저장해요. 결제나 잔액 차감, 알림은 발생하지 않아요.</p>
+        <p className="mt-2 text-center text-[11.5px] text-sub">구매 계획만 저장해요. 실제 결제나 잔액 차감은 없고, 알림도 보내지 않아요.</p>
       </div>
     </div>
   )
