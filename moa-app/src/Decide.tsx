@@ -161,7 +161,7 @@ function InputStep({ onPick, onClose }: { onPick: (w: Wish, savedDate?: string, 
 
       {state.later.length > 0 && (
         <>
-          <p className="mt-7 mb-3 text-[13px] font-semibold text-sub">구매를 미뤄둔 것</p>
+          <p className="mt-7 mb-3 text-[13px] font-semibold text-sub">저장한 구매 계획</p>
           {state.later.map((l) => (
             <div key={l.id} className="mb-2 flex items-center gap-1 rounded-2xl border border-line p-2">
               <button
@@ -412,8 +412,8 @@ function CompareStep({ wish, onClose, onSkip, onSpend, onDelay }: { wish: Wish; 
             <CalendarClock size={22} />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[14px] font-bold text-[#403582]">지금 말고 나중에 산다면?</div>
-            <div className="mt-1 text-[12.5px] leading-relaxed text-[#786EAB]">구매 날짜에 따라 생활비 부담이 달라지는지 확인해요</div>
+            <div className="text-[14px] font-bold text-[#403582]">구매 날짜를 미뤄볼까요?</div>
+            <div className="mt-1 text-[12.5px] leading-relaxed text-[#786EAB]">나중에 샀을 때의 잔액을 지금과 비교해 보세요</div>
           </div>
           <ChevronRight size={19} className="shrink-0 text-[#8879C8]" />
         </motion.button>
@@ -691,16 +691,16 @@ function DelayDone({ wish, date, onClose }: { wish: Wish; date: string; onClose:
         </motion.div>
         <h2 className="mt-5 text-[23px] font-bold">구매 계획을 저장했어요</h2>
         <p className="mt-2 text-[14px] leading-relaxed text-sub">
-          지금 구매하지 않고, 선택한 날짜에 다시 고민해 볼 수 있어요.
+          지금 결제하지 않고, 선택한 날짜로 구매 계획을 남겼어요.
         </p>
         <div className="mt-7 w-full rounded-[22px] bg-[#F7F6FF] p-5 text-left">
-          <div className="text-[12px] font-semibold text-[#7466B6]">구매 예정</div>
+          <div className="text-[12px] font-semibold text-[#7466B6]">저장한 구매 계획</div>
           <div className="mt-2 text-[16px] font-bold">{wish.title}</div>
           <div className="mt-1 text-[14px] text-sub">{won(wish.amount)}원 · {mdDot(parseISO(date))}</div>
         </div>
         <p className="mt-4 text-[12.5px] leading-relaxed text-sub">
-          구매 계획만 저장했어요. 실제 돈이 빠져나가지 않고, 자동 결제나 알림도 발송되지 않아요.
-          다음에 소비 비교를 열면 미뤄둔 목록에서 다시 확인할 수 있어요.
+          지금은 결제되거나 잔액이 줄어들지 않아요. 알림도 따로 보내지 않아요.
+          소비 비교 화면의 '저장한 구매 계획'에서 날짜를 변경하거나 삭제할 수 있어요.
         </p>
       </div>
       <div className="px-5 pb-6"><Btn onClick={onClose}>확인</Btn></div>
