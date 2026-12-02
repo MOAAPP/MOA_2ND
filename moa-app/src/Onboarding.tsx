@@ -17,12 +17,12 @@ export function Onboarding() {
     {
       title: (
         <>
-          참은 소비는
+          사지 않은 돈은
           <br />
-          어디로 갈까요?
+          어떻게 달라질까요?
         </>
       ),
-      body: '모아는 사지 않기로 한 돈을 평행세계에 쌓아요. 실제 돈은 그대로, 평행세계의 나는 점점 부자가 돼요.',
+      body: '구매하지 않은 금액을 평행세계의 가상 자산으로 기록해요. 실제 통장 잔액은 변하지 않아요.',
       art: (
         <div className="grid h-[300px] place-items-center">
           <Planet size={150} hue={250} />
@@ -36,7 +36,7 @@ export function Onboarding() {
           <br />두 세계를 비교해요
         </>
       ),
-      body: '사면 월급날까지 얼마나 빠듯해지는지, 참으면 평행세계가 얼마나 커지는지 AI가 바로 보여줘요.',
+      body: '구매할 때와 구매하지 않을 때의 예상 잔액을 비교해 볼 수 있어요.',
       art: (
         <div className="grid h-[300px] place-items-center">
           <div className="relative flex w-[280px] gap-2.5">
@@ -59,17 +59,17 @@ export function Onboarding() {
         <>
           평행세계에서
           <br />
-          진짜처럼 굴려봐요
+          저축과 투자를 연습해요
         </>
       ),
-      body: '쌓인 돈으로 예금·적금에 가입하고, ETF와 주식을 사보며 금융을 배워요. 모두 가상이라 부담이 없어요.',
+      body: '가상 예금·적금을 만들고 ETF와 주식 거래도 연습해요. 실제 돈은 사용하지 않아요.',
       art: (
         <div className="grid h-[300px] place-items-center">
           <div className="space-y-2.5">
             {[
               { I: PiggyBank, t: '자유적금', v: '연 3.5%', c: '#5EEAD4' },
               { I: Landmark, t: '정기예금', v: '연 3.4%', c: '#93C5FD' },
-              { I: TrendingUp, t: 'S&P500 ETF', v: '+4.2%', c: '#F9A8D4' },
+              { I: TrendingUp, t: 'S&P500 ETF', v: '모의 투자', c: '#F9A8D4' },
             ].map(({ I, t, v, c }, k) => (
               <motion.div
                 key={t}
@@ -129,15 +129,15 @@ export function Onboarding() {
     <div className="flex min-h-dvh flex-col bg-white">
       <div className="flex-1 px-6 pt-14">
         <h1 className="text-[26px] font-bold leading-snug tracking-tight">
-          월급날까지 쓸 수 있는 돈을
+          내 돈 흐름을 확인하려면
           <br />
-          계산하려면 이것만 알려주세요
+          기본 정보를 입력해 주세요
         </h1>
         <label className="mt-10 block text-[13px] font-semibold text-sub">이름</label>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="불러드릴 이름"
+          placeholder="어떻게 불러드릴까요?"
           className="mt-2 w-full border-b-2 border-line py-2 text-[20px] font-semibold focus:border-blue"
         />
         <label className="mt-8 block text-[13px] font-semibold text-sub">월급(용돈) 받는 날</label>
@@ -185,7 +185,7 @@ export function Onboarding() {
               balance: Number(balance) || 0,
               invest: { cash: 100000, holdings: [] },
             })
-            s.notify('시작 선물로 투자 연습금 10만 원을 드렸어요')
+            s.notify('가상 투자 연습금 10만 원이 준비됐어요')
           }}
         >
           모아 시작하기
