@@ -33,7 +33,7 @@ export function Parallel({ openDecide, goLab }: { openDecide: () => void; goLab:
       key: 'saving',
       icon: PiggyBank,
       name: '평행 자유적금',
-      sub: `연 ${(state.saving.rate * 100).toFixed(1)}% · 내일 이자 +${won(tomorrow)}원`,
+      sub: `연 ${(state.saving.rate * 100).toFixed(1)}% · 내일 예상 이자 +${won(tomorrow)}원`,
       value: s.savingTotal,
       delta: `+${won(s.savingInterest)}`,
       color: '#5EEAD4',
@@ -85,14 +85,14 @@ export function Parallel({ openDecide, goLab }: { openDecide: () => void; goLab:
 
         <div className="flex flex-col items-center pt-8 pb-4">
           <Planet size={168} hue={level.hue} moons={Math.min(3, 1 + state.invest.holdings.length / 2 + state.deposits.length)} />
-          <div className="mt-12 text-[14px] text-white/55">평행세계의 {state.profile.name || '나'}가 가진 돈</div>
+          <div className="mt-12 text-[14px] text-white/55">평행세계에 모인 가상 자산</div>
           <div className="mt-1 text-[36px] font-bold tracking-tight">
             <Num value={s.parallelTotal} suffix="원" />
           </div>
           <div className="mt-2 flex items-center gap-2 text-[13.5px]">
             <span className="text-white/55">참은 돈 {wonShort(s.skippedSum)}</span>
             <span className="text-white/25">|</span>
-            <span className={s.growth >= 0 ? 'text-[#5EEAD4]' : 'text-[#93C5FD]'}>불어난 돈 {signed(s.growth)}</span>
+            <span className={s.growth >= 0 ? 'text-[#5EEAD4]' : 'text-[#93C5FD]'}>가상 손익 {signed(s.growth)}</span>
           </div>
           <div className="mt-6 w-full rounded-[20px] bg-white/[.06] p-4">
             <div className="flex justify-between text-[12.5px]">
@@ -118,8 +118,8 @@ export function Parallel({ openDecide, goLab }: { openDecide: () => void; goLab:
 
         {/* divergence */}
         <section className="mt-6 rounded-[26px] bg-white/[.05] p-5">
-          <h2 className="text-[18px] font-bold tracking-tight">기록이 세계를 이렇게 바꿨어요</h2>
-          <p className="mt-1 text-[13px] text-white/50">점을 누르면 그날 무엇을 참았는지 보여요</p>
+          <h2 className="text-[18px] font-bold tracking-tight">구매하지 않은 금액이 이렇게 쌓였어요</h2>
+          <p className="mt-1 text-[13px] text-white/50">점을 누르면 해당 날짜에 기록한 소비를 볼 수 있어요</p>
           <div className="mt-5">
             <GrowthChart skips={skips} total={s.parallelTotal} selected={picked?.id} onSelect={setSel} />
           </div>
@@ -135,7 +135,7 @@ export function Parallel({ openDecide, goLab }: { openDecide: () => void; goLab:
                 <div className="text-[14.5px] font-semibold">
                   {mdDot(parseISO(picked.date))} {picked.title} 참음
                 </div>
-                <div className="text-[12.5px] text-white/50">{picked.dest === 'invest' ? '가상 투자금으로 이동' : '평행 자유적금에 저축'}</div>
+                <div className="text-[12.5px] text-white/50">{picked.dest === 'invest' ? '가상 투자금으로 배분' : '가상 자유적금으로 배분'}</div>
               </div>
               <div className="text-[15px] font-bold text-[#C4B5FD]">+{won(picked.amount)}</div>
             </motion.div>
