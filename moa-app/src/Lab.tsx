@@ -74,11 +74,11 @@ function Invest({ openStock }: { openStock: (code: string) => void }) {
         )}
         <div className="mt-4 flex items-center justify-between rounded-2xl bg-[#F6F7F9] px-4 py-3">
           <div>
-            <div className="text-[12.5px] text-sub">투자금 · 바로 살 수 있는 돈</div>
+            <div className="text-[12.5px] text-sub">사용할 수 있는 가상 투자금</div>
             <div className="text-[16px] font-bold tabular-nums">{won(state.invest.cash)}원</div>
           </div>
           <button onClick={() => setMoving(true)} className="flex items-center gap-1 rounded-xl bg-blue px-3 py-2 text-[13px] font-semibold text-white">
-            <Plus size={14} strokeWidth={2.6} /> 투자금 충전
+            <Plus size={14} strokeWidth={2.6} /> 가상 투자금 옮기기
           </button>
         </div>
       </section>
@@ -119,19 +119,19 @@ function Invest({ openStock }: { openStock: (code: string) => void }) {
 
       <section className="overflow-hidden rounded-[26px] bg-[#5865F2] p-5 text-white">
         <div className="flex items-center gap-2 text-[13px] font-semibold text-white/80">
-          <MessageCircle size={15} /> 오늘의 카드뉴스 · 디스코드
+          <MessageCircle size={15} /> 카드뉴스 예시 · 디스코드
         </div>
-        <div className="mt-2 text-[17px] font-bold leading-snug">반도체가 끌어올린 코스피, 내 KODEX 200은?</div>
+        <div className="mt-2 text-[17px] font-bold leading-snug">반도체 시장의 변화가 KODEX 200에 미치는 영향</div>
         <div className="mt-1.5 text-[13.5px] leading-relaxed text-white/75">
-          외국인 매수가 반도체에 몰리며 지수가 올랐어요. KODEX 200은 반도체 비중이 커서 함께 움직였어요.
+          KODEX 200은 반도체 관련 종목의 비중이 높아 반도체 업황에 영향을 받을 수 있어요.
         </div>
         <div className="mt-4 flex items-center justify-between">
-          <span className="text-[12.5px] text-white/70">{state.discord ? '매일 오전 8시에 보내고 있어요' : '아직 연결되지 않았어요'}</span>
+          <span className="text-[12.5px] text-white/70">{state.discord ? '카드뉴스 받기 설정이 켜져 있어요' : '카드뉴스 받기가 꺼져 있어요'}</span>
           <button
             onClick={() => s.toggleDiscord(!state.discord)}
             className="rounded-xl bg-white/20 px-3 py-1.5 text-[13px] font-semibold"
           >
-            {state.discord ? '연결됨' : '연결하기'}
+            {state.discord ? '받기 끄기' : '받기 켜기'}
           </button>
         </div>
       </section>
@@ -181,7 +181,7 @@ function Invest({ openStock }: { openStock: (code: string) => void }) {
                 <div className="text-right">
                   <div className="text-[14.5px] font-semibold tabular-nums">{won(t.price * t.qty)}원</div>
                   {t.pl !== undefined && (
-                    <div className={'text-[12px] font-medium tabular-nums ' + (t.pl >= 0 ? 'text-up' : 'text-down')}>수익 {signed(Math.round(t.pl))}</div>
+                    <div className={'text-[12px] font-medium tabular-nums ' + (t.pl >= 0 ? 'text-up' : 'text-down')}>손익 {signed(Math.round(t.pl))}</div>
                   )}
                 </div>
               </div>
@@ -221,7 +221,7 @@ function MoveSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
       <div className="px-5 pb-6">
         <div className="flex items-start justify-between">
           <div>
-            <h2 className="text-[21px] font-bold">투자금 충전하기</h2>
+            <h2 className="text-[21px] font-bold">가상 투자금 옮기기</h2>
             <p className="mt-1 text-[14px] leading-relaxed text-sub">
               평행 자유적금에 모인 돈을 투자금으로 옮겨요.
               <br />
@@ -242,7 +242,7 @@ function MoveSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
         </div>
         {max === 0 ? (
           <p className="mt-6 rounded-2xl bg-[#F6F7F9] p-4 text-center text-[14px] text-sub">
-            자유적금이 비어 있어요. 소비를 한 번 참으면 여기로 쌓여요.
+            가상 적금에 잔액이 없어요. 구매하지 않은 금액을 가상 자산으로 기록해 보세요.
           </p>
         ) : (
           <>
@@ -277,11 +277,11 @@ function MoveSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
           disabled={!v}
           onClick={() => {
             s.moveToInvest(v)
-            s.notify(`투자금 ${won(v)}원을 충전했어요`)
+            s.notify(`가상 적금에서 투자금으로 ${won(v)}원을 옮겼어요`)
             onClose()
           }}
         >
-          충전하기
+          투자금 옮기기
         </Btn>
       </div>
     </Sheet>
@@ -320,7 +320,7 @@ function StockBody({ code, onClose }: { code: string; onClose: () => void }) {
         <h2 className="mt-5 text-[22px] font-bold">{done.split('|')[0]}</h2>
         {done.includes('|') ? (
           <p className={'mt-2 text-[16px] font-semibold ' + (Number(done.split('|')[1]) >= 0 ? 'text-up' : 'text-down')}>
-            실현 수익 {signed(Number(done.split('|')[1]))}원
+            실현 손익 {signed(Number(done.split('|')[1]))}원
           </p>
         ) : null}
         <p className="mt-2 text-[14.5px] text-sub">투자금 {won(s.state.invest.cash)}원 · 평행세계 자산에 반영됐어요</p>
@@ -418,7 +418,7 @@ function StockBody({ code, onClose }: { code: string; onClose: () => void }) {
                 </button>
               </div>
               {trade === 'buy' && maxBuy === 0 && (
-                <p className="mt-2 text-[12.5px] text-red">주문 가능 금액이 부족해요. 소비를 참거나 적금에서 채워보세요.</p>
+                <p className="mt-2 text-[12.5px] text-red">가상 투자금이 부족해요. 수량을 줄이거나 적금에서 투자금을 옮겨 보세요.</p>
               )}
               <div className="h-3" />
             </motion.div>
@@ -498,22 +498,22 @@ function Savings() {
           <Num value={s.savingTotal} suffix="원" />
         </div>
         <div className="mt-1 text-[13px] text-white/75">
-          지금까지 이자 +{won(s.savingInterest)}원 · 내일 +{won(tomorrow)}원
+          지금까지 계산된 이자 +{won(s.savingInterest)}원 · 내일 예상 +{won(tomorrow)}원
         </div>
         <div className="mt-4 rounded-2xl bg-white/12 px-4 py-3 text-[13px] leading-relaxed text-white/85">
-          참은 돈이 여기에 바로 쌓여요. 어느 정도 모이면 예금으로 묶어 이자를 더 받아보세요.
+          구매하지 않은 금액을 가상으로 모아 두는 곳이에요. 일정 금액이 모이면 가상 예금도 만들어 볼 수 있어요.
         </div>
         <button
           onClick={() => setDepOpen(true)}
           className="mt-3 flex w-full items-center justify-center gap-1 rounded-2xl bg-white py-3 text-[15px] font-semibold text-blue"
         >
-          정기예금으로 묶기 <ChevronRight size={16} />
+          가상 예금 만들기 <ChevronRight size={16} />
         </button>
       </section>
 
       <section className="rounded-[26px] bg-white p-5">
         <h2 className="text-[17px] font-bold">정기예금</h2>
-        {state.deposits.length === 0 && <p className="mt-2 text-[14px] text-sub">아직 가입한 예금이 없어요. 10만 원부터 묶어둘 수 있어요.</p>}
+        {state.deposits.length === 0 && <p className="mt-2 text-[14px] text-sub">아직 만든 가상 예금이 없어요. 10만 원부터 연습할 수 있어요.</p>}
         {state.deposits.map((dp) => {
           const start = parseISO(dp.start)
           const end = new Date(start.getFullYear(), start.getMonth() + dp.months, start.getDate())
@@ -590,7 +590,7 @@ function Savings() {
               {ch.filled >= 26 ? '완주했어요' : `${ch.filled + 1}주차 ${won(nextAmt)}원 채우기`}
             </Btn>
             {state.saving.balance < nextAmt && ch.filled < 26 && (
-              <p className="mt-2 text-center text-[12.5px] text-sub">자유적금 잔액이 모자라요. 소비를 한 번 참아보세요.</p>
+              <p className="mt-2 text-center text-[12.5px] text-sub">가상 자유적금 잔액이 부족해요. 모아 둔 금액을 확인해 주세요.</p>
             )}
           </>
         ) : (
@@ -642,8 +642,8 @@ function DepositSheet({ open, onClose }: { open: boolean; onClose: () => void })
       <div className="px-5 pb-6">
         <div className="flex items-start justify-between">
           <div>
-            <h2 className="text-[21px] font-bold">정기예금 가입</h2>
-            <p className="mt-1 text-[14px] text-sub">자유적금에서 옮겨 묶어둬요</p>
+            <h2 className="text-[21px] font-bold">가상 정기예금 만들기</h2>
+            <p className="mt-1 text-[14px] text-sub">가상 자유적금의 금액을 옮겨 예금 이자를 계산해 봐요</p>
           </div>
           <CloseBtn onClick={onClose} />
         </div>
@@ -687,18 +687,18 @@ function DepositSheet({ open, onClose }: { open: boolean; onClose: () => void })
             </div>
           </>
         ) : (
-          <p className="mt-6 rounded-2xl bg-[#F6F7F9] p-4 text-[14px] text-sub">자유적금에 10만 원 이상 모이면 가입할 수 있어요.</p>
+          <p className="mt-6 rounded-2xl bg-[#F6F7F9] p-4 text-[14px] text-sub">가상 자유적금에 10만 원 이상 모이면 시작할 수 있어요.</p>
         )}
         <Btn
           className="mt-6"
           disabled={!enough}
           onClick={() => {
             s.openDeposit(v, months, rate)
-            s.notify(`${months}개월 예금에 ${won(v)}원을 넣었어요`)
+            s.notify(`${months}개월 가상 예금에 ${won(v)}원을 배분했어요`)
             onClose()
           }}
         >
-          가입하기
+          가상 예금 만들기
         </Btn>
       </div>
     </Sheet>
@@ -729,7 +729,7 @@ function Learn({ openLesson }: { openLesson: (id: string) => void }) {
           <div className="text-[34px]">🧭</div>
           <div className="flex-1">
             <div className="text-[16.5px] font-bold">레벨 테스트부터 할까요?</div>
-            <div className="mt-0.5 text-[13px] text-white/85">4문제로 이미 아는 단계는 건너뛰어요</div>
+            <div className="mt-0.5 text-[13px] text-white/85">4문제로 현재 수준을 확인하고 알맞은 단원부터 시작해요</div>
           </div>
           <ChevronRight size={20} />
         </motion.button>
@@ -911,7 +911,7 @@ function LevelTest({ open, onClose }: { open: boolean; onClose: () => void }) {
               <div className="text-[64px]">{score >= 3 ? '🚀' : score >= 1 ? '🌱' : '🐣'}</div>
               <h2 className="mt-4 text-[24px] font-bold">{score}/{qs.length} 맞혔어요</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-sub">
-                {score === 0 ? '처음부터 차근차근 시작해요' : `앞의 ${score}단계는 건너뛰고 「${LESSONS[Math.min(score, LESSONS.length - 1)].title}」부터 시작해요`}
+                {score === 0 ? '처음부터 차근차근 시작해요' : `답변 결과에 따라 「${LESSONS[Math.min(score, LESSONS.length - 1)].title}」부터 학습해요`}
               </p>
             </div>
           )}
