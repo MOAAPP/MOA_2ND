@@ -106,7 +106,7 @@ export function Home({
       out.push({
         tag: '소비 패턴',
         title: `이번 달 ${CATS[top[0]].label}에 가장 많이 썼어요`,
-        body: `${won(top[1])}원 · 전체 지출의 ${Math.round((top[1] / Math.max(1, s.monthSpend)) * 100)}%예요. 여기서 한 번만 참아도 평행세계가 커져요.`,
+        body: `${won(top[1])}원 · 전체 지출의 ${Math.round((top[1] / Math.max(1, s.monthSpend)) * 100)}%예요. 어떤 항목에 지출이 집중됐는지 확인해 보세요.`,
         action: () => goTab('ledger'),
       })
     }
@@ -114,16 +114,16 @@ export function Home({
       out.push({
         tag: '평행세계',
         title: `이번 달 ${wonShort(s.monthSkip)}원을 참았어요`,
-        body: `참은 돈이 이자와 투자로 ${s.growth >= 0 ? '+' : ''}${won(s.growth)}원 불어났어요.`,
+        body: `평행세계의 가상 손익은 ${s.growth >= 0 ? '+' : ''}${won(s.growth)}원이에요. 실제 통장 잔액은 변하지 않아요.`, 
         action: () => goTab('parallel'),
       })
     }
     out.push({
-      tag: '오늘의 시장',
-      title: state.discord ? '디스코드로 오늘 카드뉴스를 보냈어요' : '매일 아침 카드뉴스 받기',
+      tag: '시장 소식',
+      title: state.discord ? '디스코드 카드뉴스 받기가 설정돼 있어요' : '디스코드 카드뉴스 받아보기',
       body: state.discord
-        ? '시장 소식을 발송했어요. 실제 시세와 출처를 확인한 뒤 투자에 참고해 주세요.'
-        : '보유 종목과 시장 소식을 디스코드로 매일 받아볼 수 있어요.',
+        ? '실제 발송 여부는 디스코드에서 확인해 주세요. 시장 정보는 참고용이에요.'
+        : '보유 종목과 시장 소식을 디스코드로 받도록 설정할 수 있어요.',
       action: () => goTab('lab', 'invest'),
     })
     return out
@@ -150,7 +150,7 @@ export function Home({
             <button
               className={'grid size-10 place-items-center rounded-full ' + (dark ? 'text-white/80' : 'text-sub')}
               aria-label="알림"
-              onClick={() => s.notify(state.discord ? '오늘 카드뉴스를 디스코드로 보냈어요' : '새 알림이 없어요')}
+              onClick={() => s.notify(state.discord ? '디스코드 카드뉴스 받기가 설정돼 있어요' : '새 알림이 없어요')}
             >
               <Bell size={22} />
             </button>
@@ -175,7 +175,7 @@ export function Home({
           ) : (
             <>
               {state.profile.name ? `${state.profile.name}님, ` : ''}오늘도
-              <br />두 세계가 기다려요
+              <br />두 선택을 비교해 봐요
             </>
           )}
         </h1>
@@ -221,14 +221,14 @@ export function Home({
                   <span className="rounded-full bg-white/10 px-2.5 py-1 text-[12px] font-semibold text-[#C4B5FD]">
                     Lv.{s.level.lv} {s.level.name}
                   </span>
-                  <div className="mt-4 text-[14px] text-white/60">평행세계의 내가 가진 돈</div>
+                  <div className="mt-4 text-[14px] text-white/60">평행세계에 모인 가상 자산</div>
                   <div className="mt-1 text-[32px] font-bold tracking-tight text-white">
                     <Num value={s.parallelTotal} suffix="원" />
                   </div>
                   <div className="mt-1 text-[13.5px] text-white/55">
                     참은 돈 {wonShort(s.skippedSum)} ·{' '}
                     <span className={s.growth >= 0 ? 'text-[#5EEAD4]' : 'text-[#93C5FD]'}>
-                      불어난 돈 {s.growth >= 0 ? '+' : ''}
+                      가상 손익 {s.growth >= 0 ? '+' : ''}
                       {won(s.growth)}
                     </span>
                   </div>
@@ -265,7 +265,7 @@ export function Home({
             </div>
             <div className="flex-1">
               <div className={'text-[15.5px] font-semibold ' + (dark ? 'text-white' : 'text-ink')}>사고 싶은 게 생겼나요?</div>
-              <div className={'text-[13px] ' + (dark ? 'text-white/50' : 'text-sub')}>사기 전에 두 세계를 비교해 드려요</div>
+              <div className={'text-[13px] ' + (dark ? 'text-white/50' : 'text-sub')}>구매할 때와 구매하지 않을 때를 비교해요</div>
             </div>
             <ChevronRight size={20} className={dark ? 'text-white/40' : 'text-mute'} />
           </div>
@@ -273,8 +273,8 @@ export function Home({
 
         {/* AI briefing */}
         <div className="mt-8 mb-3 flex items-center justify-between px-1">
-          <h2 className={'text-[19px] font-bold tracking-tight ' + (dark ? 'text-white' : 'text-ink')}>AI가 본 오늘</h2>
-          <AIBadge dark={dark}>실시간 분석</AIBadge>
+          <h2 className={'text-[19px] font-bold tracking-tight ' + (dark ? 'text-white' : 'text-ink')}>오늘의 돈 흐름</h2>
+          <AIBadge dark={dark}>오늘의 요약</AIBadge>
         </div>
         <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-5 pb-1">
           {insights.map((it, i) => (
@@ -312,7 +312,7 @@ export function Home({
               </span>
             </div>
             <div className={'mt-1 text-[16.5px] font-bold tracking-tight ' + (dark ? 'text-white' : 'text-ink')}>{nextLesson.title}</div>
-            <div className={'mt-0.5 text-[13px] ' + (dark ? 'text-white/50' : 'text-sub')}>배우고 나면 평행세계에서 바로 해봐요</div>
+            <div className={'mt-0.5 text-[13px] ' + (dark ? 'text-white/50' : 'text-sub')}>배운 내용을 가상 저축과 투자로 연습해 보세요</div>
           </div>
           <ChevronRight size={20} className={dark ? 'text-white/40' : 'text-mute'} />
         </motion.button>
