@@ -103,7 +103,7 @@ function InputStep({ onPick, onClose }: { onPick: (w: Wish, savedDate?: string, 
     const p = parseWish(text)
     if (!p) return
     if (!p.amount) {
-      notify('금액도 같이 적어주세요. 예) 커피 4800')
+      notify('비교할 금액도 입력해 주세요. 예: 커피 4,800원')
       return
     }
     onPick({ ...p, category: guessCategory(p.title) })
@@ -117,7 +117,7 @@ function InputStep({ onPick, onClose }: { onPick: (w: Wish, savedDate?: string, 
             사기 전에,
             <br />두 세계를 먼저 볼까요?
           </h2>
-          <p className="mt-2 text-[14.5px] text-sub">사면 현실이, 참으면 평행세계가 어떻게 바뀌는지 보여드려요</p>
+          <p className="mt-2 text-[14.5px] text-sub">구매 후 생활비와 구매하지 않았을 때의 가상 자산을 비교해요</p>
         </div>
         <CloseBtn onClick={onClose} />
       </div>
@@ -270,10 +270,10 @@ function CompareStep({ wish, onClose, onSkip, onSpend, onDelay }: { wish: Wish; 
 
   const fallbackAi =
     status === 'short'
-      ? `지금 구매하면 ${mdDot(shortDate)}에 생활비 안전선보다 ${won(Math.max(0, short))}원 부족해질 수 있어요. 필수 결제 일정과 구매를 보류했을 때의 잔액을 먼저 비교해 보세요.`
+      ? `지금 구매하는 경우 ${mdDot(shortDate)}에는 잔액이 '지켜둘 돈'보다 ${won(Math.max(0, short))}원 적을 수 있어요. 예정 결제와 구매하지 않을 때의 잔액도 확인해 보세요.`
       : status === 'tight'
-        ? `구매 후 월급날까지 계산된 하루 사용 여유는 약 ${won(perDayAfter)}원입니다. 예정된 필수지출을 다시 확인해 주세요.`
-        : `현재 계산상 생활비 안전선 이내의 소비입니다. 구매를 보류한다면 평행세계 시뮬레이션에 ${won(wish.amount)}원을 더 배분할 수 있어요.`
+        ? `구매 후 월급날까지 하루에 쓸 수 있는 금액은 약 ${won(perDayAfter)}원으로 계산돼요. 예정된 결제도 함께 확인해 주세요.`
+        : `입력한 수입과 지출을 기준으로 구매 후에도 '지켜둘 돈'을 유지할 수 있을 것으로 계산돼요. 구매하지 않는다면 ${won(wish.amount)}원을 가상 저축이나 투자에 배분해 볼 수도 있어요.`
 
   // ── AI 코치(Node /api/ai/coach): 엔진 결과를 받아 문장만 다듬음 ──
   const [coach, setCoach] = useState<api.CoachOut | null>(null)
@@ -338,9 +338,9 @@ function CompareStep({ wish, onClose, onSkip, onSpend, onDelay }: { wish: Wish; 
 
       <div className="no-scrollbar flex-1 overflow-y-auto px-5 pb-4">
         <h2 className="mt-5 text-[22px] font-bold leading-snug tracking-tight">
-          이 선택으로
+          지금 구매할 때와
           <br />
-          세계가 이렇게 갈라져요
+          구매하지 않을 때
         </h2>
 
         <div className="mt-5 grid grid-cols-2 gap-2.5">
@@ -394,7 +394,7 @@ function CompareStep({ wish, onClose, onSkip, onSpend, onDelay }: { wish: Wish; 
                   </>
                 ) : (
                   <>
-                    1년 뒤 이자 <b className="text-white">+{won(yearInterest)}원</b>
+                    1년 예상 세후 이자 <b className="text-white">+{won(yearInterest)}원</b>
                   </>
                 )}
               </div>
@@ -420,7 +420,7 @@ function CompareStep({ wish, onClose, onSkip, onSpend, onDelay }: { wish: Wish; 
 
         <div className="mt-3 rounded-[22px] bg-[#F7F8FA] p-4">
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-[13px] font-semibold">사면 이렇게 줄어요</span>
+            <span className="text-[13px] font-semibold">구매하면 달라지는 잔액</span>
             <span className="flex items-center gap-3 text-[11px] text-sub">
               <span className="flex items-center gap-1">
                 <i className="h-0.5 w-3 bg-blue" />
@@ -447,19 +447,19 @@ function CompareStep({ wish, onClose, onSkip, onSpend, onDelay }: { wish: Wish; 
               <motion.p key={ai} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[14px] leading-relaxed text-[#2E2A5A]">
                 {ai}
               </motion.p>
-              {coachPhase === 'loading' && <p className="mt-2 text-[12.5px] text-[#514A87]">AI 코치가 판단 근거를 정리하고 있어요</p>}
+              {coachPhase === 'loading' && <p className="mt-2 text-[12.5px] text-[#514A87]">AI가 계산 결과를 설명하고 있어요</p>}
               {coachPhase === 'ready' && coach?.tip && <p className="mt-2 text-[13px] leading-relaxed text-[#514A87]">확인하면 좋은 점: {coach.tip}</p>}
             </div>
             {serverNow && (
               <p className="mt-2 text-[11.5px] text-[#6B6A8E]">
-                예정 결제·지켜둘 돈·하루 지출 {won(state.profile.daily)}원을 넣어 {engine?.horizon_days}일 동안 날마다 계산했어요
+                등록한 결제 일정과 하루 생활비 {won(state.profile.daily)}원 등을 반영해 {engine?.horizon_days}일간의 잔액을 계산했어요
               </p>
             )}
           </div>
         </div>
         {wish.amount < 30000 && (
           <p className="mt-3 px-1 text-[12.5px] text-sub">
-            이런 소비를 {times}번 참으면 평행세계에 약 10만 원이 쌓여요.
+            비슷한 소비를 {times}번 구매하지 않으면 가상 자산에 약 10만 원을 모을 수 있어요.
           </p>
         )}
       </div>
@@ -470,10 +470,10 @@ function CompareStep({ wish, onClose, onSkip, onSpend, onDelay }: { wish: Wish; 
             s.spend(wish.title, wish.amount, wish.category)
             onSpend()
           })}>
-            살래요
+            구매로 기록
           </Btn>
           <Btn variant="glow" disabled={deciding} onClick={() => decideOnce(onSkip)}>
-            참고 평행세계로
+            구매하지 않기
           </Btn>
         </div>
 
@@ -495,15 +495,15 @@ function DestStep({ wish, onClose, onDone }: { wish: Wish; onClose: () => void; 
       v: 'saving',
       icon: PiggyBank,
       title: '평행 자유적금',
-      desc: '연 3.5% · 언제든 꺼낼 수 있어요',
-      meta: `1년 뒤 이자 +${won(yearInterest)}원`,
+      desc: '연 3.5% 가정 · 가상 저축',
+      meta: `1년 예상 세후 이자 +${won(yearInterest)}원`,
     },
     {
       v: 'invest',
       icon: TrendingUp,
       title: '가상 투자금',
       desc: '실험실에서 ETF·주식을 사볼 수 있어요',
-      meta: etfQty >= 1 ? `S&P500 ETF 약 ${Math.floor(etfQty)}주` : `S&P500 ETF ${(etfQty * 100).toFixed(0)}% 만큼`,
+      meta: etfQty >= 1 ? `S&P500 ETF 약 ${Math.floor(etfQty)}주` : `S&P500 ETF 1주 구매금의 약 ${(etfQty * 100).toFixed(0)}%`,
     },
   ]
   return (
@@ -538,7 +538,7 @@ function DestStep({ wish, onClose, onDone }: { wish: Wish; onClose: () => void; 
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <span className="text-[16px] font-bold">{o.title}</span>
-                    {o.v === rec && <AIBadge>추천</AIBadge>}
+                    {o.v === rec && <AIBadge>기본 선택</AIBadge>}
                   </div>
                   <div className="mt-0.5 text-[13px] text-sub">{o.desc}</div>
                   <div className="mt-1.5 text-[13px] font-semibold text-[#5B4FE0]">{o.meta}</div>
@@ -551,11 +551,11 @@ function DestStep({ wish, onClose, onDone }: { wish: Wish; onClose: () => void; 
           })}
         </div>
         <p className="mt-4 px-1 text-[12.5px] leading-relaxed text-sub">
-          실제 돈은 그대로 통장에 있어요. 평행세계에서는 참은 금액만큼 가상으로 쌓여요.
+          실제 통장에서는 돈이 빠져나가지 않아요. 구매하지 않은 금액만 가상 자산에 반영해요.
         </p>
         {dest === 'invest' && (
           <p role="note" className="mt-2 px-1 text-[12.5px] leading-relaxed text-[#92400E]">
-            가상 투자는 실제 시세를 따라 움직여서, 가격이 내려가면 넣은 금액보다 줄어들 수 있어요. 수익이 보장되지 않아요.
+            가상 투자에서도 가격에 따라 평가액이 줄어들 수 있어요. 실제 시세를 불러오지 못하면 모의 시세를 사용할 수 있으며 수익은 보장되지 않아요.
           </p>
         )}
       </div>
@@ -571,7 +571,7 @@ function DestStep({ wish, onClose, onDone }: { wish: Wish; onClose: () => void; 
             onDone()
           }}
         >
-          평행세계로 보내기
+          가상 자산에 반영하기
         </Btn>
       </div>
     </div>
@@ -661,13 +661,13 @@ function SpendDone({ wish, onClose }: { wish: Wish; onClose: () => void }) {
           <Check size={32} strokeWidth={3} />
         </motion.div>
         <h2 className="mt-5 text-[22px] font-bold">{wish.title} 기록했어요</h2>
-        <p className="mt-2 text-[15px] text-sub">현실 가계부에 {won(wish.amount)}원이 들어갔어요</p>
+        <p className="mt-2 text-[15px] text-sub">지출 {won(wish.amount)}원을 가계부에 기록했어요</p>
         <div className="mt-8 w-full rounded-[22px] bg-[#F4F5F8] p-5 text-left">
           <div className="text-[13px] text-sub">이제 월급날까지 쓸 수 있는 돈</div>
           <div className="mt-1 text-[26px] font-bold tracking-tight">
             <Num value={available} suffix="원" />
           </div>
-          <div className="mt-1 text-[13px] text-sub">하루 {won(perDay)}원씩 쓰면 돼요</div>
+          <div className="mt-1 text-[13px] text-sub">하루 사용 가능액 추정치 · {won(perDay)}원</div>
         </div>
       </div>
       <div className="px-5 pb-6">
