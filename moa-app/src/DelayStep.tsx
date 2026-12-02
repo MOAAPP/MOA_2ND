@@ -182,7 +182,7 @@ export function DelayStep({
   })()
   const verdict = postSafe
     ? {
-        title: '선택한 날에 구매해도 생활비 기준을 지킬 수 있어요',
+        title: '선택한 날에 구매해도 지켜둘 돈을 유지할 수 있어요',
         body: `구매한 날부터 ${postPurchaseDays}일 동안 예상 잔액이 '지켜둘 돈' 아래로 내려가지 않아요.`, 
       }
     : basePostRisk
@@ -223,7 +223,7 @@ export function DelayStep({
 
         <div className="mt-6 rounded-[24px] border border-[#DAD5FF] bg-[#F8F7FF] p-4">
           <div className="flex items-center gap-2 text-[14px] font-bold">
-            <CalendarClock size={18} className="text-[#7463E8]" /> 구매할 날짜를 선택해 주세요
+            <CalendarClock size={18} className="text-[#7463E8]" /> 언제로 구매를 미룰까요?
           </div>
           <div className="mt-3 grid grid-cols-3 gap-2">
             {quickDates.map((item) => (
@@ -345,7 +345,7 @@ export function DelayStep({
 
             <div className="mt-3 grid grid-cols-2 gap-2.5">
               <div className="rounded-[20px] border border-line p-4">
-                <div className="text-[12px] text-sub">구매일 예상 잔액</div>
+                <div className="text-[12px] text-sub">구매한 날의 예상 잔액</div>
                 <div className="mt-2 text-[20px] font-bold tabular-nums tracking-tight">
                   {afterPurchase ? won(afterPurchase.closing_balance) + '원' : '확인할 수 없음'}
                 </div>
