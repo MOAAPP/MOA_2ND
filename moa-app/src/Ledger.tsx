@@ -128,11 +128,11 @@ export function Ledger() {
 
         <section className="mt-3 rounded-[26px] bg-white p-5">
           <div className="flex items-baseline justify-between">
-            <h2 className="text-[17px] font-bold">월급날까지 잔액 흐름</h2>
+            <h2 className="text-[17px] font-bold">월급날까지 예상 잔액</h2>
             <span className="text-[13px] text-sub">{s.fc.daysLeft}일 남음</span>
           </div>
           <p className="mt-1 text-[13px] text-sub">
-            가장 낮은 날은 <b className="text-ink">{mdDot(s.fc.min.date)}</b> · 약 {wonShort(s.fc.min.balance)}원
+            예상 잔액이 가장 적은 날은 <b className="text-ink">{mdDot(s.fc.min.date)}</b> · 약 {wonShort(s.fc.min.balance)}원
           </p>
           <div className="mt-4">
             <ForecastChart pts={s.fc.pts} keep={state.profile.keep} h={150} />
@@ -192,7 +192,7 @@ export function Ledger() {
                           )}
                         </div>
                         <div className="text-[12.5px] text-sub">
-                          {x.kind === 'skip' ? `평행세계 ${x.dest === 'invest' ? '투자금' : '적금'}으로` : CATS[x.category].label}
+                          {x.kind === 'skip' ? `가상 ${x.dest === 'invest' ? '투자금' : '적금'}에 반영` : CATS[x.category].label}
                         </div>
                       </div>
                       <div
@@ -358,7 +358,7 @@ function AddSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
     if (!v) return
     if (kind === 'spend') s.spend(title || CATS[cat].label, v, cat)
     else s.income(title || '수입', v)
-    s.notify(kind === 'spend' ? '현실 가계부에 기록했어요' : '수입을 기록했어요')
+    s.notify(kind === 'spend' ? '지출 내역에 기록했어요' : '수입 내역에 기록했어요')
     setAmount('')
     setTitle('')
     onClose()
@@ -387,7 +387,7 @@ function AddSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
             const g = guessCategory(e.target.value)
             if (g !== 'etc') setCat(g)
           }}
-          placeholder="어디에 썼나요? (예: 스타벅스)"
+          placeholder="내용을 입력해 주세요 (예: 카페, 과외비)"
           className="mt-5 w-full text-[17px] font-medium placeholder:text-mute"
         />
         <div className={'mt-2 text-[34px] font-bold tracking-tight tabular-nums ' + (amount ? 'text-ink' : 'text-mute')}>
