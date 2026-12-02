@@ -42,7 +42,7 @@ function DelayComparisonChart({
   const markerX = marked >= 0 && marked < n ? x(marked) : null
 
   return (
-    <svg viewBox={'0 0 ' + width + ' ' + height} className="w-full" role="img" aria-label="같은 기간의 지금 구매, 구매 안 함, 구매 연기 예상 잔액 그래프">
+    <svg viewBox={'0 0 ' + width + ' ' + height} className="w-full" role="img" aria-label="지금 구매, 구매하지 않기, 구매 연기의 90일 예상 잔액 비교 그래프">
       <line x1={8} x2={332} y1={y(keep)} y2={y(keep)} stroke="#F04452" strokeOpacity=".5" strokeDasharray="4 5" />
       <text x={329} y={y(keep) - 6} textAnchor="end" fontSize="10" fill="#C54858">지켜둘 돈</text>
       {markerX !== null && (
@@ -182,48 +182,48 @@ export function DelayStep({
   })()
   const verdict = postSafe
     ? {
-        title: `구매 후 ${postPurchaseDays}일은 생활비 안전선을 지켜요`,
-        body: '선택한 날에 구매한 이후의 예정 지출을 반영한 결과예요. 90일 전체 위험과는 별도로 확인했어요.',
+        title: '선택한 날에 구매해도 생활비 기준을 지킬 수 있어요',
+        body: `구매한 날부터 ${postPurchaseDays}일 동안 예상 잔액이 '지켜둘 돈' 아래로 내려가지 않아요.`, 
       }
     : basePostRisk
       ? {
-          title: `구매하지 않아도 이후 ${postPurchaseDays}일에 부족 위험이 있어요`,
-          body: '구매 때문만은 아니에요. 기본 생활비와 예정 결제만으로도 안전선에 못 미치는 날이 있어요.',
+          title: '구매하지 않아도 생활비가 부족할 수 있어요',
+          body: `구매하지 않더라도 선택한 날부터 ${postPurchaseDays}일 안에 잔액이 '지켜둘 돈'보다 적어지는 날이 있어요.`, 
         }
       : {
-          title: `이 날짜에 구매하면 이후 ${postPurchaseDays}일에 부족 위험이 있어요`,
-          body: '구매하지 않을 때는 안전선을 지키지만, 이 날짜에 구매하면 예정된 지출과 겹쳐 여유가 부족해져요.',
+          title: '이 날짜에 구매하면 생활비가 부족할 수 있어요',
+          body: `구매하지 않을 때는 기준을 지키지만, 이 날짜에 구매하면 이후 ${postPurchaseDays}일 안에 '지켜둘 돈' 아래로 내려갈 수 있어요.`, 
         }
   const quickDates = [
-    { label: '7일 뒤', date: iso(addDays(start, 7)) },
-    { label: '월급 다음날', date: paydayNextDay },
-    { label: '30일 뒤', date: iso(addDays(start, 30)) },
+    { label: '7일 후', date: iso(addDays(start, 7)) },
+    { label: '월급 다음 날', date: paydayNextDay },
+    { label: '30일 후', date: iso(addDays(start, 30)) },
   ].filter((v) => v.date >= earliest && v.date <= latest)
 
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between px-5 pt-1">
         <button onClick={onBack} className="flex items-center gap-1.5 py-2 text-[14px] font-semibold text-sub">
-          <ArrowLeft size={19} /> 비교로 돌아가기
+          <ArrowLeft size={19} /> 소비 비교로 돌아가기
         </button>
         <CloseBtn onClick={onClose} />
       </div>
 
       <div className="no-scrollbar flex-1 overflow-y-auto px-5 pb-4">
         <div className="mt-3 flex items-center gap-2 text-[13px] font-bold text-[#6D5BEF]">
-          <CalendarClock size={17} /> 다른 선택 · 구매 연기
+          <CalendarClock size={17} /> 소비 비교 · 구매 연기
         </div>
         <h2 className="mt-2 text-[24px] font-bold leading-snug tracking-tight">
-          지금이 아니라면,<br />언제 사는 게 나을까요?
+          구매 날짜를 미루면,<br />잔액은 어떻게 달라질까요?
         </h2>
         <p className="mt-2 text-[14px] leading-relaxed text-sub">
           {wish.title} · {won(wish.amount)}원
-          <br />가격은 같아도 구매 시점에 따라 생활비 부담은 달라질 수 있어요.
+          <br />같은 물건도 언제 사느냐에 따라 남는 돈이 달라질 수 있어요.
         </p>
 
         <div className="mt-6 rounded-[24px] border border-[#DAD5FF] bg-[#F8F7FF] p-4">
           <div className="flex items-center gap-2 text-[14px] font-bold">
-            <CalendarClock size={18} className="text-[#7463E8]" /> 언제 구매할까요?
+            <CalendarClock size={18} className="text-[#7463E8]" /> 구매할 날짜를 선택해 주세요
           </div>
           <div className="mt-3 grid grid-cols-3 gap-2">
             {quickDates.map((item) => (
@@ -238,7 +238,7 @@ export function DelayStep({
             ))}
           </div>
           <label className="mt-4 block text-[12px] font-semibold text-[#655C94]" htmlFor="delay-date">
-            직접 날짜 선택
+            날짜 직접 선택
           </label>
           <input
             id="delay-date"
@@ -250,24 +250,24 @@ export function DelayStep({
             className="mt-2 min-h-12 w-full rounded-xl border border-[#E0DDF5] bg-white px-3 text-[16px] font-semibold text-ink"
           />
           <p className="mt-2 text-[11.5px] leading-relaxed text-[#736A9A]">
-            날짜별로 90일간의 잔액을 같은 조건으로 비교해요. 구매 이후 최소 14일도 포함돼요.
+            오늘부터 90일 동안 세 가지 선택의 예상 잔액을 비교해요.
           </p>
         </div>
 
         {loading ? (
           <div className="mt-4 rounded-[22px] bg-[#F5F6F8] px-4 py-8 text-center" role="status">
             <Clock3 size={24} className="mx-auto animate-pulse text-[#8B69E8]" />
-            <p className="mt-3 text-[14px] font-semibold">예정 결제와 생활비를 계산하고 있어요</p>
-            <p className="mt-1 text-[12px] text-sub">서버에서 세 가지 선택을 같은 기간으로 비교해요</p>
+            <p className="mt-3 text-[14px] font-semibold">예상 잔액을 계산하고 있어요</p>
+            <p className="mt-1 text-[12px] text-sub">월급과 예정된 결제, 생활비를 함께 반영하고 있어요</p>
           </div>
         ) : !ready ? (
           <div className="mt-4 rounded-[22px] border border-[#E7E8ED] bg-[#F7F8FA] p-5">
-            <div className="flex items-center gap-2 text-[14px] font-bold"><ShieldAlert size={19} /> 금융 분석 결과를 불러오지 못했어요</div>
+            <div className="flex items-center gap-2 text-[14px] font-bold"><ShieldAlert size={19} /> 예상 잔액을 불러오지 못했어요</div>
             <p className="mt-2 text-[13px] leading-relaxed text-sub">
-              정확한 잔액 비교를 위해 서버 연결을 확인해 주세요. 계산되지 않은 금액을 임의로 표시하지 않아요.
+              연결 상태를 확인한 뒤 다시 시도해 주세요. 확인되지 않은 금액은 표시하지 않아요.
             </p>
             <button onClick={() => setRetry((v) => v + 1)} className="mt-3 flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-[13px] font-semibold text-[#6552D9]">
-              <RefreshCw size={15} /> 다시 계산하기
+              <RefreshCw size={15} /> 다시 계산
             </button>
           </div>
         ) : (
@@ -286,31 +286,31 @@ export function DelayStep({
               </div>
               {breathingRoom !== null && breathingRoom > 0 && (
                 <div className="mt-3 rounded-xl bg-white/70 px-3 py-3">
-                  <div className="text-[12px] text-sub">구매 전날까지 현금 여유</div>
+                  <div className="text-[12px] text-sub">구매 전날 잔액 차이</div>
                   <div className="mt-1 text-[20px] font-bold text-[#5546BC]">+{won(breathingRoom)}원</div>
                   <p className="mt-1 text-[11.5px] leading-relaxed text-sub">
-                    지금 구매할 때보다 통장에 남는 금액이에요. 구매하는 날에는 이 금액도 지출돼요.
+                    지금 구매했다면 남았을 금액보다 이만큼 더 있어요. 나중에 구매하면 같은 금액이 빠져나가요.
                   </p>
                 </div>
               )}
               {breathingRoom === null && (
-                <p className="mt-2 text-[12px] text-sub">구매 전 현금 차이는 서버에서 확인할 수 없었어요.</p>
+                <p className="mt-2 text-[12px] text-sub">구매 전날의 잔액 차이는 확인할 수 없어요.</p>
               )}
               {shortfallBeforePurchase && (
                 <p className="mt-3 text-[12px] leading-relaxed text-[#9A641F]">
-                  구매 전 {mdDot(parseISO(shortfallBeforePurchase))}에 이미 생활비 안전선 미달이 예상돼요.
-                  이는 구매를 미룬 탓이 아니라 기존 수입·지출 일정에 따른 위험이에요.
+                  구매 전인 {mdDot(parseISO(shortfallBeforePurchase))}에도 잔액이 '지켜둘 돈'보다 적을 수 있어요.
+                  구매를 미뤄서 생긴 위험은 아니에요.
                 </p>
               )}
               {!safe && delayed?.first_shortfall_date && (
                 <p className="mt-2 text-[12px] font-semibold text-[#B83F52]">
-                  90일 전체 기준 첫 안전선 미달: {mdDot(parseISO(delayed.first_shortfall_date))}
+                  90일 중 '지켜둘 돈'보다 적어지는 첫날: {mdDot(parseISO(delayed.first_shortfall_date))}
                 </p>
               )}
             </div>
 
             <div className="mt-4">
-              <div className="mb-2 text-[14px] font-bold">같은 기간, 세 가지 선택</div>
+              <div className="mb-2 text-[14px] font-bold">세 가지 선택의 잔액 비교</div>
               <div className="grid grid-cols-3 gap-2">
                 {[
                   { label: '지금 구매', path: now!, active: false, tone: 'text-[#D34A5D]' },
@@ -321,14 +321,14 @@ export function DelayStep({
                   return (
                     <div key={choice.label} className={'rounded-[17px] border p-3 ' + (choice.active ? 'border-[#D7D1FF] bg-[#F8F7FF]' : 'border-line bg-white')}>
                       <div className={'text-[11.5px] font-bold ' + choice.tone}>{choice.label}</div>
-                      <div className="mt-1.5 text-[10.5px] text-sub">최저 잔액</div>
+                      <div className="mt-1.5 text-[10.5px] text-sub">90일 최저 잔액</div>
                       <div className="mt-0.5 break-all text-[15px] font-bold tabular-nums tracking-tight">{won(choice.path.minimum_balance)}원</div>
                       <div className={'mt-1.5 text-[10.5px] font-semibold ' + (okay ? 'text-[#16856A]' : 'text-[#D34A5D]')}>
-                        {okay ? '90일 안전선 유지' : '90일 전체 부족 위험'}
+                        {okay ? '기준 충족' : '부족 위험'}
                       </div>
                       {choice.active && delayedPostMin !== null && (
                         <div className={'mt-1 text-[10.5px] font-semibold ' + (postSafe ? 'text-[#16856A]' : 'text-[#D34A5D]')}>
-                          구매 후 {postPurchaseDays}일 · {postSafe ? '안전선 유지' : '안전선 미달'}
+                          구매 후 {postPurchaseDays}일 · {postSafe ? '기준 충족' : '기준 미달'}
                         </div>
                       )}
                     </div>
@@ -337,7 +337,7 @@ export function DelayStep({
               </div>
               {difference !== 0 && (
                 <p className="mt-2 text-[12px] leading-relaxed text-sub">
-                  지금 구매 대비 연기했을 때 90일 최저 잔액이
+                  지금 구매할 때와 비교하면 90일 최저 잔액이
                   <b className="text-ink"> {difference > 0 ? '+' : '-'}{won(Math.abs(difference))}원</b> 달라져요.
                 </p>
               )}
@@ -345,13 +345,13 @@ export function DelayStep({
 
             <div className="mt-3 grid grid-cols-2 gap-2.5">
               <div className="rounded-[20px] border border-line p-4">
-                <div className="text-[12px] text-sub">구매일 예상 마감 잔액</div>
+                <div className="text-[12px] text-sub">구매일 예상 잔액</div>
                 <div className="mt-2 text-[20px] font-bold tabular-nums tracking-tight">
-                  {afterPurchase ? won(afterPurchase.closing_balance) + '원' : '계산 값 없음'}
+                  {afterPurchase ? won(afterPurchase.closing_balance) + '원' : '확인할 수 없음'}
                 </div>
               </div>
               <div className="rounded-[20px] border border-line p-4">
-                <div className="text-[12px] text-sub">90일 동안 최저 잔액</div>
+                <div className="text-[12px] text-sub">90일 예상 최저 잔액</div>
                 <div className={'mt-2 text-[20px] font-bold tabular-nums tracking-tight ' + (safe ? 'text-ink' : 'text-red')}>
                   {won(delayed!.minimum_balance)}원
                 </div>
@@ -359,8 +359,8 @@ export function DelayStep({
             </div>
 
             <div className="mt-3 rounded-[22px] bg-[#F7F8FA] p-4">
-              <div className="text-[14px] font-bold">잔액이 달라지는 시점</div>
-              <p className="mt-1 text-[11.5px] text-sub">같은 {horizon}일 · 예정 수입과 지출을 동일하게 반영</p>
+              <div className="text-[14px] font-bold">날짜별 예상 잔액 변화</div>
+              <p className="mt-1 text-[11.5px] text-sub">앞으로 {horizon}일 동안, 같은 수입과 지출을 반영했어요</p>
               <div className="mt-3">
                 <DelayComparisonChart now={now!} none={none!} delayed={delayed!} purchaseDate={purchaseDate} keep={state.profile.keep} />
               </div>
@@ -374,26 +374,26 @@ export function DelayStep({
               <button onClick={() => setShowReason((value) => !value)} aria-expanded={showReason}
                 className="flex w-full items-center gap-2.5 px-4 py-3.5 text-left">
                 <BookOpenCheck size={18} className="shrink-0 text-[#7560D8]" />
-                <span className="flex-1 text-[13px] font-semibold">왜 이런 차이가 날까요?</span>
+                <span className="flex-1 text-[13px] font-semibold">구매를 미루면 무엇이 달라지나요?</span>
                 <ChevronDown size={16} className={'text-sub transition-transform ' + (showReason ? 'rotate-180' : '')} />
               </button>
               {showReason && (
                 <div className="border-t border-line px-4 py-3.5 text-[12.5px] leading-relaxed text-sub">
-                  구매를 미루면 구매일까지 돈을 보유할 수 있어요. 하지만 나중에 결국 같은 금액을 소비하므로
-                  <b className="text-ink"> 총지출을 줄이는 효과는 아니에요.</b>
+                  구매를 미루면 구매일까지 그 돈을 통장에 남겨둘 수 있어요. 하지만 나중에 구매하면 같은 금액이 빠져나가므로
+                  <b className="text-ink"> 절약한 돈은 아니에요.</b>
                   {nextBill ? (
                     <p className="mt-2">
-                      구매 전 예정 결제: <b className="text-ink">{mdDot(nextBill.date)} {nextBill.title} {won(nextBill.amount)}원</b>.
-                      이런 지출을 먼저 감당할 수 있는지가 중요해요.
+                      구매 전에 예정된 결제: <b className="text-ink">{mdDot(nextBill.date)} {nextBill.title} {won(nextBill.amount)}원</b>.
+                      이 결제를 치른 뒤에도 구매할 돈이 남는지 확인해 보세요.
                     </p>
                   ) : (
-                    <p className="mt-2">구매 전까지 등록된 정기 결제는 없어요. 아직 입력하지 않은 지출은 계산에 포함되지 않을 수 있어요.</p>
+                    <p className="mt-2">구매 전까지 입력된 정기 결제는 없어요. 등록하지 않은 지출은 계산에 반영되지 않아요.</p>
                   )}
                 </div>
               )}
             </div>
             <p className="mt-3 px-1 text-[12px] leading-relaxed text-sub">
-              입력한 잔액·급여·예정 지출·하루 생활비를 기준으로 한 가상 예측이에요. 실제 미래 잔액을 보장하지 않아요.
+              입력한 잔액, 월급, 생활비와 예정 결제로 계산한 예상 결과예요. 실제 잔액과는 차이가 날 수 있어요.
             </p>
           </>
         )}
@@ -404,9 +404,9 @@ export function DelayStep({
           s.later(wish.title, wish.amount, purchaseDate, initialPlanId)
           onSaved(purchaseDate)
         }}>
-          {mdDot(parseISO(purchaseDate))} 구매 계획 {initialPlanId ? '수정하기' : '저장하기'}
+          {mdDot(parseISO(purchaseDate))} 구매 계획 {initialPlanId ? '변경하기' : '저장하기'}
         </Btn>
-        <p className="mt-2 text-center text-[11.5px] text-sub">계획만 저장돼요. 실제 잔액 차감이나 자동 결제·알림은 없어요.</p>
+        <p className="mt-2 text-center text-[11.5px] text-sub">구매 계획만 저장해요. 실제 결제나 잔액 차감은 없고, 알림도 보내지 않아요.</p>
       </div>
     </div>
   )
