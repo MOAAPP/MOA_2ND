@@ -23,10 +23,10 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
           </div>
         </div>
 
-        <h3 className="mt-7 mb-2 px-1 text-[13px] font-semibold text-sub">돈 흐름 설정</h3>
+        <h3 className="mt-7 mb-2 px-1 text-[13px] font-semibold text-sub">잔액 계산 설정</h3>
         <div className="rounded-[24px] bg-white px-5">
           <div className={row + ' border-b border-line'}>
-            <span>월급날</span>
+            <span>월급·용돈 받는 날</span>
             <div className="flex gap-1">
               {[10, 15, 21, 25].map((d) => (
                 <button
@@ -101,7 +101,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
           <button
             onClick={() => {
               s.setMode('demo', true)
-              s.notify('예시 기록으로 채웠어요')
+              s.notify('예시 기록으로 전환했어요')
               onClose()
             }}
             className={row + ' w-full text-left'}
