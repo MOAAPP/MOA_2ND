@@ -338,9 +338,9 @@ function CompareStep({ wish, onClose, onSkip, onSpend, onDelay }: { wish: Wish; 
 
       <div className="no-scrollbar flex-1 overflow-y-auto px-5 pb-4">
         <h2 className="mt-5 text-[22px] font-bold leading-snug tracking-tight">
-          지금 구매할 때와
+          지금 구매한다면,
           <br />
-          구매하지 않을 때
+          무엇이 달라질까요?
         </h2>
 
         <div className="mt-5 grid grid-cols-2 gap-2.5">
